@@ -372,6 +372,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         rememberApplication()
         overlay.pinToCurrentScreen()
         paster.target = previousApplication
+        tapasLog("dictado start fromUI=\(fromUI) target=\(previousApplication?.bundleIdentifier ?? "nil")[\(previousApplication?.processIdentifier ?? 0)]")
         paster.practiceMode = false
         await session.setHistoryEnabled(model.settings.historyEnabled)
         await session.setHistoryDirectory(model.settings.historyDirectory)
